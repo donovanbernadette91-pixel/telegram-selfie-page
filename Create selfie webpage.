@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selfie Submission</title>
+</head>
+<body>
+<h2>Welcome!</h2>
+<p>This page allows you to voluntarily submit a selfie.</p>
+
+<p>Your connection information, including your IP address, may be processed by the website host.</p>
+
+<label>
+<input type="checkbox" id="agree">
+I understand and agree.
+</label>
+
+<br><br>
+
+<button onclick="openCamera()">Open Camera</button>
+
+<br><br>
+
+<video id="video" autoplay playsinline width="280"></video>
+
+<br>
+
+<button onclick="takePhoto()">Take Selfie</button>
+
+<canvas id="canvas" style="display:none"></canvas>
+
+<p id="message"></p>
+
+<script>
+async function openCamera() {
+  if (!document.getElementById('agree').checked) {
+    alert('Please agree first.');
+    return;
+  }
+
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: 'user' }
+    });
+    document.getElementById('video').srcObject = stream;
+  } catch {
+    alert('Camera permission was not granted.');
+  }
+}
+
+function takePhoto() {
+  const video = document.getElementById('video');
+  const canvas = document.getElementById('canvas');
+
+  if (!video.videoWidth) return;
+
+  canvas.width = video.videoWidth;
+  canvas.height = video.videoHeight;
+  canvas.getContext('2d').drawImage(video, 0, 0);
+
+  document.getElementById('message').textContent =
+    'Selfie captured on your device. It has not been uploaded.';
+}
+</script>
+</body>
+</html>
